@@ -1,0 +1,93 @@
+:root {
+  /* Constant Variables */
+  --font-titles: 'Genos', sans-serif;
+  --font-body: 'Jura', sans-serif;
+  --container-width: 1200px;
+  --primary: #E60000;
+  --transition-speed: 0.4s;
+}
+
+/* Matte Black - Dark Theme */
+[data-theme='dark'] {
+  --bg: #080808;
+  --surface: #121212;
+  --text-main: #ffffff;
+  --text-dim: #999999;
+  --dot-color: rgba(255, 255, 255, 0.2);
+  /* Brighter dots */
+  --border-color: rgba(255, 255, 255, 0.05);
+  --nav-bg: rgba(13, 13, 13, 0.85);
+}
+
+/* Matte Titanium - Light Theme */
+[data-theme='light'] {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --text-main: #000000;
+  /* High-contrast Black */
+  --text-dim: #1a1a1a;
+  /* Deepened for readability */
+  --dot-color: rgba(0, 0, 0, 0.3);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --nav-bg: rgba(242, 242, 242, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+
+  /* Dynamic Dot Pattern */
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+.logo,
+.section-title {
+  font-family: var(--font-titles);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  color: var(--primary);
+  margin-bottom: 50px;
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+/* Global Transition for smooth theme switching on components */
+.card,
+.project-card,
+.tech-card,
+.cert-card,
+.navbar,
+.footer {
+  transition: background-color var(--transition-speed) ease,
+    border-color var(--transition-speed) ease,
+    color var(--transition-speed) ease,
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}

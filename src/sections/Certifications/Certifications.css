@@ -1,0 +1,79 @@
+.certifications {
+    padding: 100px 0;
+    background-color: transparent;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.cert-card {
+    background-color: var(--surface);
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cert-content h3 {
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: var(--font-titles);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.cert-content p {
+    color: var(--text-dim);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    margin-bottom: 25px;
+}
+
+.cert-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: var(--font-titles);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+}
+
+.cert-link:hover {
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--primary);
+}
+
+/* Hover effect - Matches About Section Logic */
+.cert-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(255, 0, 0, 0.15);
+}
+
+.cert-card:hover h3,
+.cert-card:hover p {
+    color: var(--bg);
+}
+
+.cert-card:hover .cert-link {
+    color: var(--bg);
+    border-bottom-color: var(--bg);
+}
+
+@media (max-width: 768px) {
+    .cert-content h3 {
+        font-size: 1.2rem;
+    }
+}

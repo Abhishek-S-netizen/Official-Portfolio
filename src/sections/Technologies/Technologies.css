@@ -1,0 +1,75 @@
+.technologies {
+    padding: 100px 0;
+    background-color: transparent;
+}
+
+.tech-group {
+    margin-bottom: 60px;
+}
+
+.tech-category-title {
+    font-family: var(--font-titles);
+    color: var(--text-dim);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    opacity: 0.6;
+    text-transform: uppercase;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+}
+
+.tech-card {
+    background-color: var(--surface);
+    padding: 25px 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    /* Simple, snappy transition for hover */
+}
+
+.tech-icon {
+    font-size: 2.22rem;
+    transition: transform 0.3s ease;
+}
+
+.tech-card h3 {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    transition: color 0.3s ease;
+}
+
+/* Static Hover Effect - Border Highlight */
+.tech-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.tech-card:hover .tech-icon {
+    transform: scale(1.1);
+}
+
+.tech-card:hover h3 {
+    color: var(--text-main);
+}
+
+@media (max-width: 600px) {
+    .tech-grid {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 15px;
+    }
+}

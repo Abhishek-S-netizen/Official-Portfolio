@@ -1,0 +1,79 @@
+.theme-toggle {
+    background: none;
+    border: none;
+    padding: 0 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    margin-left: 30px;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toggle-label {
+    font-family: var(--font-titles);
+    font-weight: bolder;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    transition: color 0.3s ease;
+    opacity: 0.75;
+    /* Increased for visibility */
+}
+
+.toggle-label.active {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.toggle-switch {
+    width: 44px;
+    height: 22px;
+    background-color: var(--surface);
+    border: 1.5px solid var(--border-color);
+    /* Sharper border */
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.toggle-thumb {
+    width: 16px;
+    height: 16px;
+    background-color: var(--text-main);
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+        background-color 0.4s ease;
+}
+
+/* Logic for thumb sliding based on theme on the parent button */
+.theme-toggle.light .toggle-thumb {
+    transform: translateX(22px);
+    background-color: var(--primary);
+    /* Action Red thumb in Light Mode */
+}
+
+.theme-toggle:hover .toggle-switch {
+    border-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+    .toggle-label {
+        display: none;
+        /* Hide text on mobile for space */
+    }
+
+    .theme-toggle {
+        margin-left: 15px;
+    }
+}
