@@ -24,7 +24,6 @@
 .navbar.scrolled {
     background: var(--nav-bg);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     padding: 16px 0;
 }
 
